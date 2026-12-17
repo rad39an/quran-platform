@@ -4,7 +4,9 @@
  * words, drifted from the frozen lesson ranges, or lost its page mapping.
  * Never rewrites text.
  */
+import { readFileSync } from 'node:fs';
 import { validateFrozenLessons, hasIssues } from '../src/domain/lessons/boundaries';
+import { TANZIL_COPYRIGHT_NOTICE, TANZIL_LICENSE_URL, TANZIL_URL } from '../src/domain/attribution';
 import { findReconstructionFailures } from '../src/domain/quran/integrity';
 import { compareVerseKeys } from '../src/domain/quran/verseKey';
 import type { ImportDataset } from '../src/domain/quran/types';
@@ -55,6 +57,23 @@ function verify(dataset: ImportDataset): void {
     assert(/^[a-f0-9]{64}$/.test(dataset.edition.sourceSha256), 'source sha256 is missing');
     assert(dataset.edition.licenseNote.includes('Tanzil'), 'Tanzil licence note is missing');
     return `${dataset.edition.id} / source sha256 ${dataset.edition.sourceSha256.slice(0, 12)}…`;
+  });
+
+  check('Tanzil copyright notice (NOTICE)', () => {
+    const notice = readFileSync(new URL('../NOTICE', import.meta.url), 'utf8');
+    assert(
+      notice.includes(TANZIL_COPYRIGHT_NOTICE),
+      'NOTICE does not contain the verbatim Tanzil copyright notice',
+    );
+    assert(notice.includes('data/generated/quran-2.json'), 'NOTICE does not name quran-2.json');
+    assert(notice.includes('data/generated/manifest.json'), 'NOTICE does not name manifest.json');
+    assert(notice.includes(TANZIL_URL), 'NOTICE is missing the Tanzil URL');
+    assert(notice.includes(TANZIL_LICENSE_URL), 'NOTICE is missing the license URL');
+    assert(
+      notice.includes(dataset.edition.sourceSha256),
+      'NOTICE source SHA-256 differs from the dataset',
+    );
+    return 'verbatim notice + source/license links + data files + source sha256';
   });
 
   check('surah boundaries', () => {

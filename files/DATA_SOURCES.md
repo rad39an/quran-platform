@@ -385,9 +385,35 @@ npm run qf:sync -- --bootstrap # تجاهل الرمز المحفوظ
 
 ### 14.2 الترخيص المنصوص (حرفيًا)
 
-> «Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED. This Quran text can be used in any website or application, provided that its source (Tanzil Project) is clearly indicated, and a link is made to tanzil.net… This copyright notice shall be included in all verbatim copies of the text.»
+النص الكامل من `https://tanzil.net/docs/text_license` (منسوخ حرفيًا في `NOTICE` وفي `src/domain/attribution.ts`، ومعروض في صفحة `/sources`):
 
-**الالتزامات المطبَّقة:** النص لا يُعدَّل، والإسناد في `src/domain/attribution.ts` والواجهة، ورابط tanzil.net وشروط الاستخدام ظاهران. التخزين الدائم مسموح ولا يحتاج مزامنة دورية.
+```text
+  Tanzil Quran Text 
+  Copyright (C) 2007-2021 Tanzil Project
+  License: Creative Commons Attribution 3.0 
+
+  This copy of the Quran text is carefully produced, highly 
+  verified and continuously monitored by a group of specialists 
+  in Tanzil Project.
+
+  TERMS OF USE:
+ 
+  - Permission is granted to copy and distribute verbatim copies 
+    of this text, but CHANGING IT IS NOT ALLOWED.
+
+  - This Quran text can be used in any website or application, 
+    provided that its source (Tanzil Project) is clearly indicated, 
+    and a link is made to tanzil.net to enable users to keep
+    track of changes.
+
+  - This copyright notice shall be included in all verbatim copies 
+    of the text, and shall be reproduced appropriately in all files 
+    derived from or containing substantial portion of this text.
+
+  Please check updates at: http://tanzil.net/updates/
+```
+
+**الالتزامات المطبَّقة:** النص لا يُعدَّل، والإشعار الكامل محفوظ في `NOTICE` ومرتبط بملفات البيانات `data/generated/quran-2.json` و`data/generated/manifest.json`، والإسناد في `src/domain/attribution.ts` وصفحة `/sources`، ورابط tanzil.net وشروط الاستخدام ظاهران. التخزين الدائم مسموح ولا يحتاج مزامنة دورية.
 
 ### 14.3 ما استُورد فعليًا (سورة البقرة)
 

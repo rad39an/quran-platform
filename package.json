@@ -1,0 +1,52 @@
+{
+  "name": "quran-hifz",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "import:quran": "tsx scripts/import-quran.ts",
+    "verify:content": "tsx scripts/verify-content.ts",
+    "verify:cross-source": "tsx scripts/verify-cross-source.ts",
+    "verify:tanzil": "tsx scripts/verify-tanzil.ts",
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "db:load": "tsx scripts/load-quran.ts",
+    "db:test": "tsx scripts/db-test.ts",
+    "audio:check": "tsx scripts/audio-check.ts",
+    "qf:sync": "tsx scripts/qf-sync.ts",
+    "probe:sources": "tsx scripts/quran-source-probe.ts",
+    "phase0": "npm run import:quran && npm run verify:tanzil && npm run db:test && npm run verify:content && npm run verify:cross-source && npm run audio:check && npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "@tanstack/react-query": "^5.108.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.16.0",
+    "pg": "^8.23.1",
+    "prettier": "^3.10.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,70 @@
+Quran Platform — Phase 2 Final Backup Audit — verification log
+Generated: 2026-12-08T21:14:06Z
+Node: v24.22.1 | npm: 11.19.1
+
+=== 1. npm ci ===
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+exit=0
+
+=== 2. npx tsc --noEmit ===
+exit=0
+
+=== 3. npx vitest run ===
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/workspace/chats/7fabb2cfe74b682dfa49012d[39m
+
+ [32m✓[39m tests/progressStorage.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m tests/audioEngine.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m tests/progressConcurrency.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m tests/progress.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m tests/contentSync.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m tests/ui.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m tests/lessonContent.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m tests/boundaries.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m tests/mushaf.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m tests/dataset.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m tests/content.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m tests/lessonUi.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m tests/integrity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m tests/globalAyah.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m      Tests [22m [1m[32m126 passed[39m[22m[90m (126)[39m
+[2m   Start at [22m 21:14:20
+[2m   Duration [22m 4.05s[2m (import 37%, transform 34%, tests 22%, worker 6%)[22m
+
+[2m    Isolate [22m [33m14 workers spawned[39m[2m · ~185ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~2.41s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+exit=0
+
+=== 4. npm run verify:content ===
+PASS  text checksum matches computed text — a8db3d2454a7b008bd37446eed602e4673e6d6f94bb695cf53e5138a746ee620
+PASS  frozen lessons checksum matches — 3bcda49609602fc46466934c2df7a91d758083414d1c09a8ac78a4c9e0d058a3
+PASS  audio URLs resolvable for every verse — 286 URLs from quran-cdn template
+PASS  stats match content — 48 pages / 286 verses / 6116 words / 94 lessons
+PASS  sample lesson reconstruction — lesson 1 starts at 2:1
+PASS  audio template sample — https://audio.qurancdn.com/Alafasy/mp3/002255.mp3
+
+All 23 content checks passed.
+exit=0
+
+=== 5. npx vite build ===
+dist/assets/useFontScale-ByxC7Kb5.js    1.70 kB │ gzip:  0.88 kB
+dist/assets/loadDataset-_uWCYYz-.js     3.22 kB │ gzip:  1.46 kB
+dist/assets/SourcesPage-XIo8Zja4.js     4.88 kB │ gzip:  1.74 kB
+dist/assets/LearnPage-BvKsOg9H.js       8.17 kB │ gzip:  2.94 kB
+dist/assets/MushafPage-BnAjfZ0x.js     10.63 kB │ gzip:  3.74 kB
+dist/assets/LessonPage-DVAFUtV-.js     21.10 kB │ gzip:  6.81 kB
+dist/assets/index-DCYz9eNW.js         281.39 kB │ gzip: 89.88 kB
+dist/assets/quran-2-Bmx631G4.js       470.03 kB │ gzip: 67.14 kB
+
+✓ built in 440ms
+exit=0

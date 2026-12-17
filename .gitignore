@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+coverage
+
+# Generated Quran content: downloaded at build time, never committed (licence:
+# no redistribution of raw data). See DATA_SOURCES.md.
+data/generated
+.env
+.env.local
+*.local
+
+# local database + logs
+.pgdata
+*.log

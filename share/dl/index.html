@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quran Platform — كل ملفات المشروع</title>
+<body style="font-family:system-ui,sans-serif;max-width:720px;margin:8vh auto;padding:0 20px;line-height:1.8">
+<h1 style="font-size:22px">مشروع Quran Platform — كل الملفات</h1>
+<p>Quran-Platform-Complete-Project.zip — ٢٣١ ملفًا — ٣٢٫٥ ميجابايت</p>
+<p><button id="big" style="border:0;cursor:pointer;font:inherit;background:#0f766e;color:#fff;padding:12px 20px;border-radius:10px">تنزيل الملف الكبير</button></p>
+<p id="msg" style="color:#0f766e;font-size:14px"></p>
+<p style="color:#555;font-size:14px">الملف أكبر من حد النشر، لذلك يجمع المتصفح أجزاءه الثلاثة ويحمّلها لك كملف ZIP واحد. إن لم يعمل الزر، نزّل الأجزاء الثلاثة من الروابط التالية وضعها في مجلد واحد ثم شغّل: <code>copy /b part00+part01+part02 Quran-Platform-Complete-Project.zip</code></p>
+<p style="color:#555;font-size:14px">SHA-256: 4f145d4704b276dc05886a865183eb3fbd7b53af8b1f1db2779250a189fec79d</p>
+<p style="color:#555;font-size:14px">أجزاء الملف:<br>
+<a href="Quran-Platform-Complete-Project.part00" download>part00</a> ·
+<a href="Quran-Platform-Complete-Project.part01" download>part01</a> ·
+<a href="Quran-Platform-Complete-Project.part02" download>part02</a></p>
+<script>
+const parts = ["Quran-Platform-Complete-Project.part00","Quran-Platform-Complete-Project.part01","Quran-Platform-Complete-Project.part02"];
+document.getElementById("big").onclick = async () => {
+  const msg = document.getElementById("msg");
+  msg.textContent = "جارٍ التحميل والدمج…";
+  try {
+    const blobs = [];
+    for (const p of parts) {
+      const r = await fetch(p);
+      if (!r.ok) throw new Error("تعذر تحميل الجزء " + p);
+      blobs.push(await r.blob());
+    }
+    const url = URL.createObjectURL(new Blob(blobs, {type: "application/zip"}));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Quran-Platform-Complete-Project.zip";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    msg.textContent = "بدأ التنزيل: Quran-Platform-Complete-Project.zip";
+  } catch (e) {
+    msg.textContent = "لم يُكتمل الدمج: " + e.message + ". استخدم روابط الأجزاء.";
+  }
+};
+</script>
+<hr style="margin:32px 0;border:none;border-top:1px solid #ddd">
+<p style="color:#555">ملفات المشروع فقط (بدون الأرشيفات القديمة، ٣٫٨٤ ميجابايت):<br>
+<a href="Quran-Platform-Project-Files-1a1da4a49d14.zip" download>Quran-Platform-Project-Files.zip</a></p>
+<p style="color:#555">النسخة النهائية لمواصفات المرحلة الثالثة:<br>
+<a href="Quran-Phase3-Specification-Final-2bfa2ecd85d1.zip" download>Quran-Platform-Phase-3-Specification-Final.zip</a></p>
+<p style="color:#555">نسخة المواصفات السابقة (قبل المراجعة النهائية):<br>
+<a href="Quran-Phase3-Specification-e7d8dcffb6a8.zip" download>Quran-Platform-Phase-3-Specification.zip</a></p>
+<p style="color:#555">النسخة النهائية للمرحلة الثانية:<br>
+<a href="Quran-Phase2-Final-0ce7c9d8bedb.zip" download>Quran-Platform-Phase-2-Final.zip</a></p>
+<p style="color:#555">نسخة ما بعد إصلاح سلامة البيانات:<br>
+<a href="Quran-Phase2-Post-Fix-85dc29988f3f.zip" download>Quran-Platform-Phase-2-Post-Fix.zip</a></p>
+<p style="color:#555">النسخة المرجعية السابقة (قبل الإصلاح):<br>
+<a href="Quran-Phase2-Review-c65bb696bbde.zip" download>Quran-Platform-Phase-2-Final-Review.zip</a></p>
+</body>
+</html>

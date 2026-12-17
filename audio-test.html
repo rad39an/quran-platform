@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>اختبار مشغل الصوت — ما قبل المرحلة الأولى</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font-family: system-ui, "Segoe UI", Tahoma, sans-serif;
+        background: #fafaf9;
+        color: #1c1917;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 4px;
+      }
+      p.hint {
+        margin: 0 0 20px;
+        color: #57534e;
+        font-size: 14px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      button {
+        font: inherit;
+        font-size: 14px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid #d6d3d1;
+        background: #fff;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #047857;
+        border-color: #047857;
+        color: #fff;
+      }
+      button.danger {
+        background: #b91c1c;
+        border-color: #b91c1c;
+        color: #fff;
+      }
+      #status {
+        background: #fff;
+        border: 1px solid #e7e5e4;
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 14px;
+        margin-bottom: 16px;
+        white-space: pre-wrap;
+      }
+      #log {
+        background: #1c1917;
+        color: #e7e5e4;
+        border-radius: 10px;
+        padding: 12px;
+        font-size: 12px;
+        line-height: 1.7;
+        direction: ltr;
+        text-align: left;
+        max-height: 60vh;
+        overflow: auto;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>اختبار مشغل الصوت في متصفح حقيقي</h1>
+    <p class="hint">
+      يستخدم محرك الصوت الحقيقي ومصادر الـCDN المرخّصة. كل حدث يُسجَّل في السجل أدناه وفي
+      <code>window.__audioLog</code>. زرّا الفشل يستخدمان عنصرَي صوت منفصلين.
+    </p>
+
+    <div id="status">لم يبدأ أي تشغيل بعد.</div>
+
+    <div class="row">
+      <button id="btn-load" class="primary">تحميل القائمة 2:1–2:3 (تكرار ٢)</button>
+      <button id="btn-play">▶ تشغيل</button>
+      <button id="btn-pause">⏸ إيقاف مؤقت</button>
+      <button id="btn-resume">⏵ استكمال</button>
+      <button id="btn-next">التالي ⏭</button>
+      <button id="btn-prev">السابق ⏮</button>
+    </div>
+
+    <div class="row">
+      <button id="btn-auto-fallback">اختبار التحويل التلقائي (أساسي 404 → بديل 2:1)</button>
+      <button id="btn-fail" class="danger">فشل المصدرين معًا (أساسي وبديل 404)</button>
+    </div>
+
+    <pre id="log"></pre>
+
+    <script type="module" src="/src/dev/audioHarness.ts"></script>
+  </body>
+</html>

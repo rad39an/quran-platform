@@ -1,0 +1,338 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Fonts — self-hosted woff2, SIL Open Font License 1.1 (see public/fonts/OFL*).
+   Arabic text needs the arabic subset; the latin subset covers digits and
+   the few latin strings (Tanzil, Quran Foundation). No Google Fonts request
+   at runtime: zero external dependency, zero cost.
+--------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/plex-arabic-arabic-400.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/plex-arabic-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/plex-arabic-arabic-500.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/plex-arabic-latin-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/plex-arabic-arabic-600.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/plex-arabic-latin-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/plex-arabic-arabic-700.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/plex-arabic-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Amiri Quran';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/amiri-quran-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'Amiri Quran';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/amiri-quran-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------------------------------------------------------------------------
+   Design tokens — warm paper, ink, one calm teal accent, short motion.
+   All text pairs used in the UI meet WCAG AA on --color-paper/-surface.
+--------------------------------------------------------------------------- */
+
+@theme {
+  --font-sans: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+  --font-quran: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+
+  --color-paper: #faf7f0;
+  --color-surface: #fffdf8;
+  --color-surface-muted: #f3eee3;
+  --color-ink: #1c1917;
+  --color-ink-muted: #57534e;
+  --color-ink-faint: #6b6560;
+  --color-line: #e3dbcb;
+  --color-line-strong: #cfc4ae;
+  --color-brand: #0f6b60;
+  --color-brand-strong: #0b554c;
+  --color-brand-soft: #e6f1ed;
+  --color-accent: #92400e;
+  --color-accent-soft: #f7ecdd;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fdecec;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  --shadow-soft: 0 1px 2px rgb(28 25 23 / 0.05), 0 8px 24px -18px rgb(28 25 23 / 0.35);
+  --shadow-lifted: 0 2px 4px rgb(28 25 23 / 0.06), 0 18px 40px -28px rgb(28 25 23 / 0.45);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  direction: rtl;
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-brand-soft);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Turkish/Arabic numerals keep the UI font, not the Quran font. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+   Mushaf page
+--------------------------------------------------------------------------- */
+
+.page-sheet {
+  background-color: var(--color-surface);
+  background-image:
+    linear-gradient(180deg, rgb(255 255 255 / 0.6), transparent 45%),
+    repeating-linear-gradient(0deg, transparent 0 27px, rgb(28 25 23 / 0.025) 27px 28px);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-soft);
+}
+
+.page-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: calc(var(--radius-lg) - 0.35rem);
+  pointer-events: none;
+}
+
+.ayah-flow {
+  font-family: var(--font-quran);
+  font-size: var(--ayah-size, 30px);
+  line-height: 2.15;
+  text-align: justify;
+  text-align-last: center;
+  word-spacing: 0.04em;
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+}
+
+/* On a phone a 30px line holds three or four words; justification would
+   stretch spaces into rivers, so small screens read ragged-right instead. */
+@media (max-width: 479px) {
+  .ayah-flow {
+    text-align: start;
+    text-align-last: start;
+    line-height: 2.05;
+  }
+}
+
+.ayah-flow .ayah-text {
+  display: inline;
+}
+
+.ayah-tail {
+  white-space: nowrap;
+}
+
+/* A pill, not an atomic inline: atomic boxes allow a line break before them,
+   which orphaned the marker at the end of a page. */
+.ayah-marker {
+  display: inline;
+  margin-inline-start: 0.3em;
+  padding: 0.08em 0.4em;
+  border: 1px solid color-mix(in oklab, var(--color-brand) 35%, transparent);
+  border-radius: 999px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-strong);
+  font-family: var(--font-sans);
+  font-size: 0.5em;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: 0.2em;
+  user-select: none;
+}
+
+/* A verse being recited in the lesson player gets a soft wash, never a colour-
+   only signal: the player also names the verse in text. */
+.lesson-verse {
+  display: inline;
+  border-radius: 0.25rem;
+  transition: background-color 150ms var(--ease-soft);
+}
+
+.lesson-verse.is-audio-active {
+  background-color: var(--color-accent-soft);
+  box-shadow: 0 0 0 0.15em var(--color-accent-soft);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-verse {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Dialogs (Sheet + Modal) — native <dialog>, so focus trap and Esc are free.
+--------------------------------------------------------------------------- */
+
+dialog.sheet-dialog,
+dialog.modal-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  max-height: calc(100dvh - 1rem);
+}
+
+dialog.sheet-dialog {
+  margin: 0;
+  margin-top: auto;
+  width: 100%;
+  max-width: 100%;
+}
+
+dialog.modal-dialog {
+  margin: auto;
+  width: min(32rem, calc(100% - 2rem));
+}
+
+dialog::backdrop {
+  background: rgb(28 25 23 / 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.dialog-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-lifted);
+}
+
+.sheet-dialog .dialog-panel {
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.modal-dialog .dialog-panel {
+  border-radius: var(--radius-lg);
+}
+
+/* ---------------------------------------------------------------------------
+   Accessibility helpers
+--------------------------------------------------------------------------- */
+
+.skip-link {
+  position: fixed;
+  inset-inline-start: 0.75rem;
+  top: -100%;
+  z-index: 50;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-brand);
+  color: #fff;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -2,9 +2,10 @@ import { validateImportDataset, DatasetValidationError } from '../../domain/qura
 import type { ImportDataset } from '../../domain/quran/types';
 
 /**
- * The dataset is a build artefact (`npm run import:quran`) and is not committed
- * to git. It is loaded lazily as its own chunk so the reading screen does not
- * weigh down the first paint, and validated before any verse is rendered.
+ * The approved dataset is committed to git (`data/generated/quran-2.json`, built
+ * from Tanzil by `npm run import:quran`). It is loaded lazily as its own chunk
+ * so the reading screen does not weigh down the first paint, and validated
+ * before any verse is rendered.
  */
 let cache: Promise<ImportDataset> | null = null;
 

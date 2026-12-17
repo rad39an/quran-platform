@@ -103,7 +103,7 @@ export function datasetExists(): boolean {
 export function readDataset(): ImportDataset {
   if (!existsSync(DATASET_PATH)) {
     throw new Error(
-      `Dataset not found at ${DATASET_PATH}. Run "npm run import:quran" first (needs network).`,
+      `Dataset not found at ${DATASET_PATH}. The approved file is committed in git; restore it or run "npm run import:quran" (needs network).`,
     );
   }
   return JSON.parse(readFileSync(DATASET_PATH, 'utf8')) as ImportDataset;

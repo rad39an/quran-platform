@@ -3,9 +3,13 @@ dist
 dist-ssr
 coverage
 
-# Generated Quran content: downloaded at build time, never committed (licence:
-# no redistribution of raw data). See DATA_SOURCES.md.
-data/generated
+# Generated Quran content. The approved dataset (quran-2.json) and manifest.json
+# are committed so a clean clone builds offline. They are the verbatim Tanzil
+# Uthmani 1.1 text with attribution (DATA_SOURCES.md §14). Raw downloads and
+# local probe/backup/sync artefacts stay out of git.
+data/generated/*
+!data/generated/quran-2.json
+!data/generated/manifest.json
 .env
 .env.local
 *.local

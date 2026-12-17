@@ -4,6 +4,7 @@ import {
   AL_QURAN_CLOUD_URL,
   ATTRIBUTION,
   QURAN_FOUNDATION_URL,
+  TANZIL_COPYRIGHT_NOTICE,
   TANZIL_LICENSE_URL,
   TANZIL_URL,
 } from '../../domain/attribution';
@@ -33,6 +34,7 @@ export default function SourcesPage() {
       [
         ATTRIBUTION.tanzilTextAr,
         ATTRIBUTION.tanzilLicenseAr,
+        TANZIL_COPYRIGHT_NOTICE,
         ATTRIBUTION.mushafAr,
         ATTRIBUTION.audioDataAr,
         ATTRIBUTION.recitationAr,
@@ -69,6 +71,25 @@ export default function SourcesPage() {
             المصدر: <ExternalLink href={TANZIL_URL}>مشروع تنزيل (Tanzil)</ExternalLink> —{' '}
             <ExternalLink href={TANZIL_LICENSE_URL}>شروط استخدام النص</ExternalLink>.
           </p>
+          <div className="mt-4 border-t border-line pt-3">
+            <h3 className="text-sm font-semibold text-ink">
+              {ATTRIBUTION.tanzilNoticeTitleAr}
+            </h3>
+            <pre
+              dir="ltr"
+              className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-md bg-surface-muted p-3 text-left font-mono text-[11px] leading-relaxed text-ink"
+            >
+              {TANZIL_COPYRIGHT_NOTICE}
+            </pre>
+            <p className="mt-2 text-xs leading-relaxed text-ink-faint">
+              الإشعار الكامل محفوظ أيضًا في ملف <span className="font-mono">NOTICE</span> في
+              مستودع المشروع. وهو مرتبط بنص القرآن في{' '}
+              <span className="font-mono">data/generated/quran-2.json</span>، وببيانات المصدر
+              والإصدار والبصمات والإحصائيات في{' '}
+              <span className="font-mono">data/generated/manifest.json</span> (الذي لا يحتوي نص
+              الآيات).
+            </p>
+          </div>
           <dl className="mt-4 space-y-2 border-t border-line pt-3 text-xs text-ink-muted">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <dt>بصمة ملف المصدر (SHA-256)</dt>

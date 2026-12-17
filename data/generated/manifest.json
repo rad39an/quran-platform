@@ -1,0 +1,781 @@
+{
+  "edition": "tanzil-uthmani-1.1",
+  "script": "uthmani",
+  "surah": 2,
+  "checksumSha256": "a8db3d2454a7b008bd37446eed602e4673e6d6f94bb695cf53e5138a746ee620",
+  "lessonsChecksumSha256": "3bcda49609602fc46466934c2df7a91d758083414d1c09a8ac78a4c9e0d058a3",
+  "sourceSha256": "7f30c647331a61100ebf24a80507dc0fcdd9f2df97f1312b5b2dfcb982a7f326",
+  "importedAt": "2026-11-29T05:00:31.560Z",
+  "stats": {
+    "pages": 48,
+    "verses": 286,
+    "words": 6116,
+    "lessons": 94
+  },
+  "source": {
+    "name": "Tanzil Project — Quran Text (Uthmani)",
+    "url": "https://tanzil.net/docs/text_license",
+    "version": "Uthmani 1.1 (February 2021), marks=true&rub=true",
+    "license": "Tanzil terms: verbatim copies are allowed, changing the text is not allowed; credit Tanzil Project and link tanzil.net (DATA_SOURCES.md §14)."
+  },
+  "wordCountRule": "Whitespace units after attaching standalone Quranic marks to their word; 2:181 \"بَعْدَ مَا\" is one unit (approved Phase 0 count).",
+  "lessonBoundaries": {
+    "source": "data/lessons-baqarah.json",
+    "approvedAt": "2026-11-29",
+    "note": "Verse ranges frozen from the approved Phase 0 lessons. half is approximate, not a line layout."
+  },
+  "lessons": [
+    {
+      "index": 1,
+      "page": 2,
+      "half": "full",
+      "from": "2:1",
+      "to": "2:5",
+      "verses": 5
+    },
+    {
+      "index": 2,
+      "page": 3,
+      "half": "top",
+      "from": "2:6",
+      "to": "2:11",
+      "verses": 6
+    },
+    {
+      "index": 3,
+      "page": 3,
+      "half": "bottom",
+      "from": "2:12",
+      "to": "2:16",
+      "verses": 5
+    },
+    {
+      "index": 4,
+      "page": 4,
+      "half": "top",
+      "from": "2:17",
+      "to": "2:20",
+      "verses": 4
+    },
+    {
+      "index": 5,
+      "page": 4,
+      "half": "bottom",
+      "from": "2:21",
+      "to": "2:24",
+      "verses": 4
+    },
+    {
+      "index": 6,
+      "page": 5,
+      "half": "top",
+      "from": "2:25",
+      "to": "2:26",
+      "verses": 2
+    },
+    {
+      "index": 7,
+      "page": 5,
+      "half": "bottom",
+      "from": "2:27",
+      "to": "2:29",
+      "verses": 3
+    },
+    {
+      "index": 8,
+      "page": 6,
+      "half": "top",
+      "from": "2:30",
+      "to": "2:33",
+      "verses": 4
+    },
+    {
+      "index": 9,
+      "page": 6,
+      "half": "bottom",
+      "from": "2:34",
+      "to": "2:37",
+      "verses": 4
+    },
+    {
+      "index": 10,
+      "page": 7,
+      "half": "top",
+      "from": "2:38",
+      "to": "2:42",
+      "verses": 5
+    },
+    {
+      "index": 11,
+      "page": 7,
+      "half": "bottom",
+      "from": "2:43",
+      "to": "2:48",
+      "verses": 6
+    },
+    {
+      "index": 12,
+      "page": 8,
+      "half": "top",
+      "from": "2:49",
+      "to": "2:53",
+      "verses": 5
+    },
+    {
+      "index": 13,
+      "page": 8,
+      "half": "bottom",
+      "from": "2:54",
+      "to": "2:57",
+      "verses": 4
+    },
+    {
+      "index": 14,
+      "page": 9,
+      "half": "top",
+      "from": "2:58",
+      "to": "2:60",
+      "verses": 3
+    },
+    {
+      "index": 15,
+      "page": 9,
+      "half": "bottom",
+      "from": "2:61",
+      "to": "2:61",
+      "verses": 1
+    },
+    {
+      "index": 16,
+      "page": 10,
+      "half": "top",
+      "from": "2:62",
+      "to": "2:65",
+      "verses": 4
+    },
+    {
+      "index": 17,
+      "page": 10,
+      "half": "bottom",
+      "from": "2:66",
+      "to": "2:69",
+      "verses": 4
+    },
+    {
+      "index": 18,
+      "page": 11,
+      "half": "top",
+      "from": "2:70",
+      "to": "2:73",
+      "verses": 4
+    },
+    {
+      "index": 19,
+      "page": 11,
+      "half": "bottom",
+      "from": "2:74",
+      "to": "2:76",
+      "verses": 3
+    },
+    {
+      "index": 20,
+      "page": 12,
+      "half": "top",
+      "from": "2:77",
+      "to": "2:80",
+      "verses": 4
+    },
+    {
+      "index": 21,
+      "page": 12,
+      "half": "bottom",
+      "from": "2:81",
+      "to": "2:83",
+      "verses": 3
+    },
+    {
+      "index": 22,
+      "page": 13,
+      "half": "top",
+      "from": "2:84",
+      "to": "2:85",
+      "verses": 2
+    },
+    {
+      "index": 23,
+      "page": 13,
+      "half": "bottom",
+      "from": "2:86",
+      "to": "2:88",
+      "verses": 3
+    },
+    {
+      "index": 24,
+      "page": 14,
+      "half": "top",
+      "from": "2:89",
+      "to": "2:91",
+      "verses": 3
+    },
+    {
+      "index": 25,
+      "page": 14,
+      "half": "bottom",
+      "from": "2:92",
+      "to": "2:93",
+      "verses": 2
+    },
+    {
+      "index": 26,
+      "page": 15,
+      "half": "top",
+      "from": "2:94",
+      "to": "2:97",
+      "verses": 4
+    },
+    {
+      "index": 27,
+      "page": 15,
+      "half": "bottom",
+      "from": "2:98",
+      "to": "2:101",
+      "verses": 4
+    },
+    {
+      "index": 28,
+      "page": 16,
+      "half": "top",
+      "from": "2:102",
+      "to": "2:102",
+      "verses": 1
+    },
+    {
+      "index": 29,
+      "page": 16,
+      "half": "bottom",
+      "from": "2:103",
+      "to": "2:105",
+      "verses": 3
+    },
+    {
+      "index": 30,
+      "page": 17,
+      "half": "top",
+      "from": "2:106",
+      "to": "2:109",
+      "verses": 4
+    },
+    {
+      "index": 31,
+      "page": 17,
+      "half": "bottom",
+      "from": "2:110",
+      "to": "2:112",
+      "verses": 3
+    },
+    {
+      "index": 32,
+      "page": 18,
+      "half": "top",
+      "from": "2:113",
+      "to": "2:115",
+      "verses": 3
+    },
+    {
+      "index": 33,
+      "page": 18,
+      "half": "bottom",
+      "from": "2:116",
+      "to": "2:119",
+      "verses": 4
+    },
+    {
+      "index": 34,
+      "page": 19,
+      "half": "top",
+      "from": "2:120",
+      "to": "2:123",
+      "verses": 4
+    },
+    {
+      "index": 35,
+      "page": 19,
+      "half": "bottom",
+      "from": "2:124",
+      "to": "2:126",
+      "verses": 3
+    },
+    {
+      "index": 36,
+      "page": 20,
+      "half": "top",
+      "from": "2:127",
+      "to": "2:130",
+      "verses": 4
+    },
+    {
+      "index": 37,
+      "page": 20,
+      "half": "bottom",
+      "from": "2:131",
+      "to": "2:134",
+      "verses": 4
+    },
+    {
+      "index": 38,
+      "page": 21,
+      "half": "top",
+      "from": "2:135",
+      "to": "2:138",
+      "verses": 4
+    },
+    {
+      "index": 39,
+      "page": 21,
+      "half": "bottom",
+      "from": "2:139",
+      "to": "2:141",
+      "verses": 3
+    },
+    {
+      "index": 40,
+      "page": 22,
+      "half": "top",
+      "from": "2:142",
+      "to": "2:143",
+      "verses": 2
+    },
+    {
+      "index": 41,
+      "page": 22,
+      "half": "bottom",
+      "from": "2:144",
+      "to": "2:145",
+      "verses": 2
+    },
+    {
+      "index": 42,
+      "page": 23,
+      "half": "top",
+      "from": "2:146",
+      "to": "2:149",
+      "verses": 4
+    },
+    {
+      "index": 43,
+      "page": 23,
+      "half": "bottom",
+      "from": "2:150",
+      "to": "2:153",
+      "verses": 4
+    },
+    {
+      "index": 44,
+      "page": 24,
+      "half": "top",
+      "from": "2:154",
+      "to": "2:158",
+      "verses": 5
+    },
+    {
+      "index": 45,
+      "page": 24,
+      "half": "bottom",
+      "from": "2:159",
+      "to": "2:163",
+      "verses": 5
+    },
+    {
+      "index": 46,
+      "page": 25,
+      "half": "top",
+      "from": "2:164",
+      "to": "2:165",
+      "verses": 2
+    },
+    {
+      "index": 47,
+      "page": 25,
+      "half": "bottom",
+      "from": "2:166",
+      "to": "2:169",
+      "verses": 4
+    },
+    {
+      "index": 48,
+      "page": 26,
+      "half": "top",
+      "from": "2:170",
+      "to": "2:173",
+      "verses": 4
+    },
+    {
+      "index": 49,
+      "page": 26,
+      "half": "bottom",
+      "from": "2:174",
+      "to": "2:176",
+      "verses": 3
+    },
+    {
+      "index": 50,
+      "page": 27,
+      "half": "top",
+      "from": "2:177",
+      "to": "2:177",
+      "verses": 1
+    },
+    {
+      "index": 51,
+      "page": 27,
+      "half": "bottom",
+      "from": "2:178",
+      "to": "2:181",
+      "verses": 4
+    },
+    {
+      "index": 52,
+      "page": 28,
+      "half": "top",
+      "from": "2:182",
+      "to": "2:184",
+      "verses": 3
+    },
+    {
+      "index": 53,
+      "page": 28,
+      "half": "bottom",
+      "from": "2:185",
+      "to": "2:186",
+      "verses": 2
+    },
+    {
+      "index": 54,
+      "page": 29,
+      "half": "top",
+      "from": "2:187",
+      "to": "2:187",
+      "verses": 1
+    },
+    {
+      "index": 55,
+      "page": 29,
+      "half": "bottom",
+      "from": "2:188",
+      "to": "2:190",
+      "verses": 3
+    },
+    {
+      "index": 56,
+      "page": 30,
+      "half": "top",
+      "from": "2:191",
+      "to": "2:194",
+      "verses": 4
+    },
+    {
+      "index": 57,
+      "page": 30,
+      "half": "bottom",
+      "from": "2:195",
+      "to": "2:196",
+      "verses": 2
+    },
+    {
+      "index": 58,
+      "page": 31,
+      "half": "top",
+      "from": "2:197",
+      "to": "2:198",
+      "verses": 2
+    },
+    {
+      "index": 59,
+      "page": 31,
+      "half": "bottom",
+      "from": "2:199",
+      "to": "2:202",
+      "verses": 4
+    },
+    {
+      "index": 60,
+      "page": 32,
+      "half": "top",
+      "from": "2:203",
+      "to": "2:206",
+      "verses": 4
+    },
+    {
+      "index": 61,
+      "page": 32,
+      "half": "bottom",
+      "from": "2:207",
+      "to": "2:210",
+      "verses": 4
+    },
+    {
+      "index": 62,
+      "page": 33,
+      "half": "top",
+      "from": "2:211",
+      "to": "2:213",
+      "verses": 3
+    },
+    {
+      "index": 63,
+      "page": 33,
+      "half": "bottom",
+      "from": "2:214",
+      "to": "2:215",
+      "verses": 2
+    },
+    {
+      "index": 64,
+      "page": 34,
+      "half": "top",
+      "from": "2:216",
+      "to": "2:217",
+      "verses": 2
+    },
+    {
+      "index": 65,
+      "page": 34,
+      "half": "bottom",
+      "from": "2:218",
+      "to": "2:219",
+      "verses": 2
+    },
+    {
+      "index": 66,
+      "page": 35,
+      "half": "top",
+      "from": "2:220",
+      "to": "2:221",
+      "verses": 2
+    },
+    {
+      "index": 67,
+      "page": 35,
+      "half": "bottom",
+      "from": "2:222",
+      "to": "2:224",
+      "verses": 3
+    },
+    {
+      "index": 68,
+      "page": 36,
+      "half": "top",
+      "from": "2:225",
+      "to": "2:228",
+      "verses": 4
+    },
+    {
+      "index": 69,
+      "page": 36,
+      "half": "bottom",
+      "from": "2:229",
+      "to": "2:230",
+      "verses": 2
+    },
+    {
+      "index": 70,
+      "page": 37,
+      "half": "top",
+      "from": "2:231",
+      "to": "2:232",
+      "verses": 2
+    },
+    {
+      "index": 71,
+      "page": 37,
+      "half": "bottom",
+      "from": "2:233",
+      "to": "2:233",
+      "verses": 1
+    },
+    {
+      "index": 72,
+      "page": 38,
+      "half": "top",
+      "from": "2:234",
+      "to": "2:235",
+      "verses": 2
+    },
+    {
+      "index": 73,
+      "page": 38,
+      "half": "bottom",
+      "from": "2:236",
+      "to": "2:237",
+      "verses": 2
+    },
+    {
+      "index": 74,
+      "page": 39,
+      "half": "top",
+      "from": "2:238",
+      "to": "2:241",
+      "verses": 4
+    },
+    {
+      "index": 75,
+      "page": 39,
+      "half": "bottom",
+      "from": "2:242",
+      "to": "2:245",
+      "verses": 4
+    },
+    {
+      "index": 76,
+      "page": 40,
+      "half": "top",
+      "from": "2:246",
+      "to": "2:246",
+      "verses": 1
+    },
+    {
+      "index": 77,
+      "page": 40,
+      "half": "bottom",
+      "from": "2:247",
+      "to": "2:248",
+      "verses": 2
+    },
+    {
+      "index": 78,
+      "page": 41,
+      "half": "top",
+      "from": "2:249",
+      "to": "2:249",
+      "verses": 1
+    },
+    {
+      "index": 79,
+      "page": 41,
+      "half": "bottom",
+      "from": "2:250",
+      "to": "2:252",
+      "verses": 3
+    },
+    {
+      "index": 80,
+      "page": 42,
+      "half": "top",
+      "from": "2:253",
+      "to": "2:254",
+      "verses": 2
+    },
+    {
+      "index": 81,
+      "page": 42,
+      "half": "bottom",
+      "from": "2:255",
+      "to": "2:256",
+      "verses": 2
+    },
+    {
+      "index": 82,
+      "page": 43,
+      "half": "top",
+      "from": "2:257",
+      "to": "2:258",
+      "verses": 2
+    },
+    {
+      "index": 83,
+      "page": 43,
+      "half": "bottom",
+      "from": "2:259",
+      "to": "2:259",
+      "verses": 1
+    },
+    {
+      "index": 84,
+      "page": 44,
+      "half": "top",
+      "from": "2:260",
+      "to": "2:262",
+      "verses": 3
+    },
+    {
+      "index": 85,
+      "page": 44,
+      "half": "bottom",
+      "from": "2:263",
+      "to": "2:264",
+      "verses": 2
+    },
+    {
+      "index": 86,
+      "page": 45,
+      "half": "top",
+      "from": "2:265",
+      "to": "2:266",
+      "verses": 2
+    },
+    {
+      "index": 87,
+      "page": 45,
+      "half": "bottom",
+      "from": "2:267",
+      "to": "2:269",
+      "verses": 3
+    },
+    {
+      "index": 88,
+      "page": 46,
+      "half": "top",
+      "from": "2:270",
+      "to": "2:272",
+      "verses": 3
+    },
+    {
+      "index": 89,
+      "page": 46,
+      "half": "bottom",
+      "from": "2:273",
+      "to": "2:274",
+      "verses": 2
+    },
+    {
+      "index": 90,
+      "page": 47,
+      "half": "top",
+      "from": "2:275",
+      "to": "2:277",
+      "verses": 3
+    },
+    {
+      "index": 91,
+      "page": 47,
+      "half": "bottom",
+      "from": "2:278",
+      "to": "2:281",
+      "verses": 4
+    },
+    {
+      "index": 92,
+      "page": 48,
+      "half": "full",
+      "from": "2:282",
+      "to": "2:282",
+      "verses": 1
+    },
+    {
+      "index": 93,
+      "page": 49,
+      "half": "top",
+      "from": "2:283",
+      "to": "2:284",
+      "verses": 2
+    },
+    {
+      "index": 94,
+      "page": 49,
+      "half": "bottom",
+      "from": "2:285",
+      "to": "2:286",
+      "verses": 2
+    }
+  ]
+}

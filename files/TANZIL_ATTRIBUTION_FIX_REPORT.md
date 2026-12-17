@@ -12,7 +12,7 @@
 
 - `src/domain/attribution.ts`: جملة عربية وإنجليزية قصيرة عن الإسناد والترخيص.
 - `src/features/sources/SourcesPage.tsx`: نفس الجملة المختصرة مع روابط.
-- `data/generated/quran-2.json` و`manifest.json`: `licenseNote` مختصر.
+- `data/generated/quran-2.json` (نص الآيات) و`manifest.json` (بيانات المصدر والإصدار والبصمات والإحصائيات، ولا يحتوي نص الآيات): `licenseNote` مختصر.
 - `files/DATA_SOURCES.md` §14.2: مقتطف من الترخيص مع علامة حذف «…».
 
 لكن صفحة الترخيص الأصلية `https://tanzil.net/docs/text_license` تنص على أن **إشعار الحقوق الكامل** «shall be included in all verbatim copies of the text, and shall be reproduced appropriately in all files derived from or containing substantial portion of this text». الإشعار المختصر لا يستوفي هذا الشرط: كان ينقصه:
@@ -78,11 +78,11 @@
 
 | الملف | الحالة | سبب التغيير |
 |---|---|---|
-| `NOTICE` | جديد | ملف مستقل في جذر المستودع يحتوي الإشعار الكامل حرفيًا، ويسمّي صراحةً `data/generated/quran-2.json` و`data/generated/manifest.json` وروابط المصدر والترخيص وبصمات SHA-256 الثلاث (المصدر، المحتوى، الدروس). |
+| `NOTICE` | جديد | ملف مستقل في جذر المستودع يحتوي الإشعار الكامل حرفيًا، ويحدد أن نص الآيات في `data/generated/quran-2.json` وأن `data/generated/manifest.json` يحتوي بيانات المصدر والإصدار والبصمات والإحصائيات ولا يحتوي نص الآيات، مع روابط المصدر والترخيص وبصمات SHA-256 الثلاث (المصدر، المحتوى، الدروس). |
 | `src/domain/attribution.ts` | معدّل | إضافة الثابت `TANZIL_COPYRIGHT_NOTICE` بالنص الحرفي الكامل، وإضافة عنوان عربي `tanzilNoticeTitleAr`. أُبقيت النصوص العربية والإنجليزية السابقة كما هي دون تعارض. |
-| `src/features/sources/SourcesPage.tsx` | معدّل | عرض الإشعار الكامل في بطاقة «النص القرآني» داخل `<pre dir="ltr">` بخط أحادي وقراءة واضحة، مع سطر يربطه بملف `NOTICE` وبملفي بيانات القرآن. وأُضيف الإشعار الكامل إلى نص زر «نسخ نص الإسناد». الروابط إلى Tanzil والترخيص موجودة. |
+| `src/features/sources/SourcesPage.tsx` | معدّل | عرض الإشعار الكامل في بطاقة «النص القرآني» داخل `<pre dir="ltr">` بخط أحادي وقراءة واضحة، مع سطر يربطه بملف `NOTICE` وبملفي `quran-2.json` (نص القرآن) و`manifest.json` (بيانات المصدر والإصدار والبصمات والإحصائيات، بلا نص آيات). وأُضيف الإشعار الكامل إلى نص زر «نسخ نص الإسناد». الروابط إلى Tanzil والترخيص موجودة. |
 | `scripts/verify-content.ts` | معدّل | فحص جديد `Tanzil copyright notice (NOTICE)` يتحقق من وجود الإشعار الحرفي الكامل في `NOTICE`، وذكر ملفي البيانات، ورابطي المصدر والترخيص، وتطابق بصمة المصدر مع البيانات. |
-| `tests/attribution.test.ts` | جديد | ٣ اختبارات Vitest: (١) النص الحرفي الكامل في الثابت وفي `NOTICE`، (٢) ربط `NOTICE` بملفات البيانات والروابط، (٣) أن صفحة `/sources` تُرسم وفيها الإشعار الكامل والروابط. |
+| `tests/attribution.test.ts` | جديد | ٣ اختبارات Vitest: (١) النص الحرفي الكامل في الثابت وفي `NOTICE`، (٢) ربط `NOTICE` بملف نص الآيات `quran-2.json` وملف البيانات `manifest.json` (مع نص أنه لا يحتوي نص الآيات) والروابط، (٣) أن صفحة `/sources` تُرسم وفيها الإشعار الكامل والروابط والوصف المصحح. |
 | `README.md` | معدّل | تحديث عدد فحوص `verify:content` من ٢٣ إلى ٢٤، والإشارة إلى `NOTICE` في قسم الإسناد. |
 | `files/DATA_SOURCES.md` | معدّل | استبدال المقتطف المختصر في §14.2 بنص الإشعار الكامل حرفيًا، وتحديث فقرة الالتزامات المطبَّقة. |
 | `files/TANZIL_ATTRIBUTION_FIX_REPORT.md` | جديد | هذا التقرير. |
@@ -99,7 +99,7 @@
 2. سطر روابط: «المصدر: مشروع تنزيل (Tanzil) — شروط استخدام النص» مع رابطين مباشرين خارجيين.
 3. قسم جديد بعنوان «إشعار حقوق النص (Tanzil) — النص الأصلي كما ورد في صفحة الترخيص» يحتوي:
    - الإشعار الكامل حرفيًا داخل `<pre dir="ltr">` مع `whitespace-pre-wrap` وخط أحادي، ليظهر بالإنجليزية باتجاهه الصحيح كاملًا دون قص.
-   - سطر توضيحي: أن الإشعار محفوظ أيضًا في `NOTICE` ومرتبط بـ`data/generated/quran-2.json` و`data/generated/manifest.json`.
+   - سطر توضيحي: أن الإشعار محفوظ أيضًا في `NOTICE`، ومرتبط بنص القرآن في `data/generated/quran-2.json`، وببيانات المصدر والإصدار والبصمات والإحصائيات في `data/generated/manifest.json` (الذي لا يحتوي نص الآيات).
 4. بصمتا المصدر والبيانات (كما في السابق).
 5. زر «نسخ نص الإسناد» ينسخ الآن الإشعار الكامل أيضًا.
 
@@ -139,7 +139,7 @@ npm_ci_exit=0
 
 $ npm run verify:content
 PASS  edition metadata (Tanzil) — tanzil-uthmani-1.1 / source sha256 7f30c647331a…
-PASS  Tanzil copyright notice (NOTICE) — verbatim notice + source/license links + data files + source sha256
+PASS  Tanzil copyright notice (NOTICE) — verbatim notice + quran-2.json text / manifest.json metadata + source/license links + source sha256
 PASS  surah boundaries — 2:1..2:286 on pages 2..49
 PASS  verse count = 286 — 286 verses
 PASS  verse sequence has no gap and no duplicate — 286/286 keys present exactly once
@@ -248,7 +248,29 @@ c6162fa5bf3f6e162c698b2413742fea34e5ba0406c00ff2de360b10d84e2a38  NOTICE
 
 1. **`npm run verify:tanzil`** (مقارنة تنزيل شبكي مستقل من Tanzil): لم يُشغَّل في هذه المهمة لاكتفاء الفحوص المحلية وعدم تغيير نص القرآن؛ سبق تشغيله بنجاح في مهمة قابلية إعادة البناء.
 2. **متصفحات أخرى:** فحص صفحة `/sources` جرى في متصفح Chromium واحد على نسخة الإنتاج فقط؛ لم يُفحص Safari/Firefox.
-3. **نص الإشعار داخل `data/generated/*.json`:** لم يُضَف حرفيًا إلى JSON تجنبًا لتغيير بصمة الملفات؛ الإشعار مرتبط بها عبر `NOTICE` وفحص `verify:content` ومحتوى صفحة `/sources`.
+3. **نص الإشعار داخل `data/generated/quran-2.json`:** لم يُضَف حرفيًا إلى JSON تجنبًا لتغيير بصمة الملف؛ الإشعار مرتبط به عبر `NOTICE` وفحص `verify:content` ومحتوى صفحة `/sources`.
 4. **اختبار «زر نسخ نص الإسناد»** لم يُنقر عليه فعليًا في المتصفح (الحافظة قد تتطلب أذونات)؛ وجود الإشعار داخل النص المنسوخ متحقق منه بالكود والاختبار.
+
+---
+
+## 11. تحديث توثيقي — تصحيح وصف `manifest.json` (٢٠٢٦-١٢-١٧)
+
+**المشكلة:** صياغة `NOTICE` الأولى قالت إن «ملفات القرآن محفوظة في `quran-2.json` و`manifest.json`»، وهذا غير دقيق: نص الآيات في `quran-2.json` فقط، أما `manifest.json` فيحتوي بيانات المصدر والإصدار والبصمات والإحصائيات وحدود الدروس، **ولا يحتوي نص الآيات**.
+
+**الملفات المعدلة في commit التصحيح التوثيقي (الـ commit الذي يحمل هذا التحديث، مرفوع على نفس الفرع بعد `db2361b`):**
+
+| الملف | سبب التعديل |
+|---|---|
+| `NOTICE` | فصل «Quran verse text» عن «Source metadata and checksums (no verse text)»؛ الربط صار بنص الآيات في `quran-2.json` وحده، مع ذكر أن `manifest.json` لا يحتوي نص الآيات. |
+| `src/features/sources/SourcesPage.tsx` | توضيح السطر المرتبط بملف `NOTICE` في صفحة `/sources`: نص القرآن في `quran-2.json`، وبيانات المصدر والبصمات في `manifest.json` (الذي لا يحتوي نص الآيات). |
+| `scripts/verify-content.ts` | فحص `NOTICE` يتأكد الآن من التمييز بين ملفي النص والبيانات ومن عبارة أن `manifest.json` لا يحتوي نص الآيات. |
+| `tests/attribution.test.ts` | تحديث اسم ومدخلات اختبار ربط `NOTICE` والتحقق من الوصف المصحح في صفحة `/sources`. |
+| `README.md` | توضيح دور كل ملف من الملفين المرفوعين في Git. |
+| `files/DATA_SOURCES.md` | توضيح الربط في §14.2. |
+| `files/TANZIL_ATTRIBUTION_FIX_REPORT.md` | تحديث هذا التقرير بالوصف الصحيح وإضافة هذا القسم. |
+
+**نتائج الاختبارات بعد التصحيح:** `npm run verify:content` PASS (24/24)، `npm test` PASS (15 ملفًا، 129/129)، `npm run build` PASS (139 وحدة، `quran-2-Bmx631G4.js` = 470.03 kB).
+
+**البصمات بعد التصحيح:** دون تغيير — `quran-2.json` (`2675d39a…bcc0`)، `manifest.json` (`9b9291e8…7a6a`)، `lessons-baqarah.json` (`dc4280f9…4d3e`)، وبصمات المصدر/المحتوى/الدروس كما في §7. لم تُلمس ملفات القرآن أو الدروس أو `manifest.json`.
 
 **لم يُدمج PR ولم تبدأ أي مهمة أخرى. بانتظار المراجعة والموافقة.**

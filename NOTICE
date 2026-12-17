@@ -3,12 +3,17 @@ Quran Platform — third-party notices for Quran text data
 
 Files covered by this notice
 ----------------------------
-The Quran text in this repository is stored in:
-  - data/generated/quran-2.json
-  - data/generated/manifest.json
+Quran verse text:
+  - data/generated/quran-2.json — contains the verbatim Surah Al-Baqarah
+    (2:1–2:286) verse text, page mapping, word segments and lesson ranges.
 
-These files contain verbatim copies of Surah Al-Baqarah (2:1–2:286) from the
-Tanzil Quran Text, Uthmani version 1.1 (February 2021), downloaded from:
+Source metadata and checksums (no verse text):
+  - data/generated/manifest.json — contains the source, edition, SHA-256
+    checksums, statistics and lesson ranges; it does not contain verse text.
+
+The verse text in data/generated/quran-2.json is a verbatim copy of Surah
+Al-Baqarah (2:1–2:286) from the Tanzil Quran Text, Uthmani version 1.1
+(February 2021), downloaded from:
   https://tanzil.net/pub/download/
 
 The text is reproduced verbatim. The basmala of 2:1 is kept out of the verse

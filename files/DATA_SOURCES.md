@@ -413,7 +413,7 @@ npm run qf:sync -- --bootstrap # تجاهل الرمز المحفوظ
   Please check updates at: http://tanzil.net/updates/
 ```
 
-**الالتزامات المطبَّقة:** النص لا يُعدَّل، والإشعار الكامل محفوظ في `NOTICE` ومرتبط بملفات البيانات `data/generated/quran-2.json` و`data/generated/manifest.json`، والإسناد في `src/domain/attribution.ts` وصفحة `/sources`، ورابط tanzil.net وشروط الاستخدام ظاهران. التخزين الدائم مسموح ولا يحتاج مزامنة دورية.
+**الالتزامات المطبَّقة:** النص لا يُعدَّل، والإشعار الكامل محفوظ في `NOTICE` ومرتبط بنص القرآن في `data/generated/quran-2.json` وببيانات المصدر والإصدار والبصمات والإحصائيات في `data/generated/manifest.json` (الذي لا يحتوي نص الآيات)، والإسناد في `src/domain/attribution.ts` وصفحة `/sources`، ورابط tanzil.net وشروط الاستخدام ظاهران. التخزين الدائم مسموح ولا يحتاج مزامنة دورية.
 
 ### 14.3 ما استُورد فعليًا (سورة البقرة)
 

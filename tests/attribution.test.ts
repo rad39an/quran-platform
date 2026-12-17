@@ -22,9 +22,12 @@ describe('Tanzil copyright notice', () => {
     expect(noticeFile).toContain(TANZIL_COPYRIGHT_NOTICE);
   });
 
-  it('ties NOTICE to the committed Quran data files and source links', () => {
-    expect(noticeFile).toContain('data/generated/quran-2.json');
-    expect(noticeFile).toContain('data/generated/manifest.json');
+  it('ties NOTICE to the verse text file, the metadata file and the source links', () => {
+    expect(noticeFile).toContain('data/generated/quran-2.json — contains the verbatim');
+    expect(noticeFile).toContain(
+      'data/generated/manifest.json — contains the source, edition, SHA-256',
+    );
+    expect(noticeFile).toContain('it does not contain verse text');
     expect(noticeFile).toContain(TANZIL_URL);
     expect(noticeFile).toContain(TANZIL_LICENSE_URL);
     expect(noticeFile).toContain('http://tanzil.net/updates/');
@@ -39,5 +42,6 @@ describe('Tanzil copyright notice', () => {
     expect(html).toContain(`href="${TANZIL_LICENSE_URL}"`);
     expect(html).toContain('data/generated/quran-2.json');
     expect(html).toContain('data/generated/manifest.json');
+    expect(html).toContain('لا يحتوي نص');
   });
 });

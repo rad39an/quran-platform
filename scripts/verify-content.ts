@@ -67,13 +67,17 @@ function verify(dataset: ImportDataset): void {
     );
     assert(notice.includes('data/generated/quran-2.json'), 'NOTICE does not name quran-2.json');
     assert(notice.includes('data/generated/manifest.json'), 'NOTICE does not name manifest.json');
+    assert(
+      notice.includes('it does not contain verse text'),
+      'NOTICE must state that manifest.json does not contain verse text',
+    );
     assert(notice.includes(TANZIL_URL), 'NOTICE is missing the Tanzil URL');
     assert(notice.includes(TANZIL_LICENSE_URL), 'NOTICE is missing the license URL');
     assert(
       notice.includes(dataset.edition.sourceSha256),
       'NOTICE source SHA-256 differs from the dataset',
     );
-    return 'verbatim notice + source/license links + data files + source sha256';
+    return 'verbatim notice + quran-2.json text / manifest.json metadata + source/license links + source sha256';
   });
 
   check('surah boundaries', () => {

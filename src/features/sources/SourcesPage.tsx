@@ -83,9 +83,11 @@ export default function SourcesPage() {
             </pre>
             <p className="mt-2 text-xs leading-relaxed text-ink-faint">
               الإشعار الكامل محفوظ أيضًا في ملف <span className="font-mono">NOTICE</span> في
-              مستودع المشروع، وهو مرتبط بملفات بيانات القرآن{' '}
-              <span className="font-mono">data/generated/quran-2.json</span> و{' '}
-              <span className="font-mono">data/generated/manifest.json</span>.
+              مستودع المشروع. وهو مرتبط بنص القرآن في{' '}
+              <span className="font-mono">data/generated/quran-2.json</span>، وببيانات المصدر
+              والإصدار والبصمات والإحصائيات في{' '}
+              <span className="font-mono">data/generated/manifest.json</span> (الذي لا يحتوي نص
+              الآيات).
             </p>
           </div>
           <dl className="mt-4 space-y-2 border-t border-line pt-3 text-xs text-ink-muted">

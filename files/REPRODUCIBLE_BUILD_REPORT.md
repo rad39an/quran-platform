@@ -3,7 +3,7 @@
 - التاريخ: 2026-12-17
 - المستودع: https://github.com/rad39an/quran-platform
 - الفرع: `fix/reproducible-build`
-- Pull Request: https://github.com/rad39an/quran-platform/pull/__PR__
+- Pull Request: https://github.com/rad39an/quran-platform/pull/1
 
 > النطاق: إصلاح إعادة بناء المشروع من استنساخ نظيف فقط. لم تُعدَّل بيانات القرآن، ولا التصميم، ولا الواجهة، ولم تُبدأ أي مرحلة جديدة.
 
@@ -93,7 +93,7 @@
 ## 8. روابط GitHub
 
 - الفرع: https://github.com/rad39an/quran-platform/tree/fix/reproducible-build
-- Pull Request: https://github.com/rad39an/quran-platform/pull/__PR__
+- Pull Request: https://github.com/rad39an/quran-platform/pull/1
 
 ## 9. مشكلات متبقية
 

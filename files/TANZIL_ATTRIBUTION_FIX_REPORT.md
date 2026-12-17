@@ -234,12 +234,14 @@ c6162fa5bf3f6e162c698b2413742fea34e5ba0406c00ff2de360b10d84e2a38  NOTICE
 
 ---
 
-## 9. رقم الـ commit الجديد ورابط PR المحدث
+## 9. الـ commits ورابط PR المحدث
 
-- **commit التعديل:** `307830248fe7f991187b667d752f27e56077c2cf` — «Complete Tanzil copyright notice in NOTICE, sources page and checks».
+- **commit الإشعار الكامل:** `307830248fe7f991187b667d752f27e56077c2cf` — «Complete Tanzil copyright notice in NOTICE, sources page and checks» (7 ملفات).
+- **commit تصحيح وصف `manifest.json`:** `3a2fbeccd8b9fe6d8407d289236dd6b4821b435d` — «Correct manifest.json role in Tanzil attribution docs and tests».
+- **commit التقرير السابق:** `db2361b` — «Add Tanzil attribution fix report».
 - **الفرع:** `fix/reproducible-build`.
-- **PR:** https://github.com/rad39an/quran-platform/pull/1 — ما زال **مفتوحًا** (state: open، merged: false)، رأسه يشير إلى `3078302…`، و`main` لم يتغير.
-- **حديث PR:** أُضيف commit التقرير بعد commit التعديل على نفس الفرع؛ PR #1 يعرض الملفات الجديدة/المعدّلة في هذه المهمة إلى جانب تغييرات مهمة قابلية إعادة البناء السابقة (17 ملفًا إجمالًا في PR).
+- **PR:** https://github.com/rad39an/quran-platform/pull/1 — ما زال **مفتوحًا** (state: open، merged: false)، و`main` لم يتغير.
+- **رأس PR الحالي:** `3a2fbeccd8b9fe6d8407d289236dd6b4821b435d` (وليس `3078302` كما ورد سابقًا في هذا القسم). الـ PR يعرض الآن **18 ملفًا** إجماليًا (كان 17 ملفًا عند `3078302`) و6 commits قبل commit التوثيق الأخير.
 - **ملاحظة أمان:** الدفع استُخدم فيه الرمز المؤقت السابق الخاص بهذا الفرع دون تخزينه؛ لم يُكتب في `.git/config` ولا في أي ملف (فحص البحث عن `github_pat` داخل المشروع = 0). يُنصح بحذف الرمز إن لم يكن قد حُذف.
 
 ---
@@ -251,13 +253,17 @@ c6162fa5bf3f6e162c698b2413742fea34e5ba0406c00ff2de360b10d84e2a38  NOTICE
 3. **نص الإشعار داخل `data/generated/quran-2.json`:** لم يُضَف حرفيًا إلى JSON تجنبًا لتغيير بصمة الملف؛ الإشعار مرتبط به عبر `NOTICE` وفحص `verify:content` ومحتوى صفحة `/sources`.
 4. **اختبار «زر نسخ نص الإسناد»** لم يُنقر عليه فعليًا في المتصفح (الحافظة قد تتطلب أذونات)؛ وجود الإشعار داخل النص المنسوخ متحقق منه بالكود والاختبار.
 
+**لم يُدمج PR ولم تبدأ أي مهمة أخرى. بانتظار المراجعة والموافقة.**
+
 ---
 
 ## 11. تحديث توثيقي — تصحيح وصف `manifest.json` (٢٠٢٦-١٢-١٧)
 
 **المشكلة:** صياغة `NOTICE` الأولى قالت إن «ملفات القرآن محفوظة في `quran-2.json` و`manifest.json`»، وهذا غير دقيق: نص الآيات في `quran-2.json` فقط، أما `manifest.json` فيحتوي بيانات المصدر والإصدار والبصمات والإحصائيات وحدود الدروس، **ولا يحتوي نص الآيات**.
 
-**الملفات المعدلة في commit التصحيح التوثيقي (الـ commit الذي يحمل هذا التحديث، مرفوع على نفس الفرع بعد `db2361b`):**
+**الـ commit:** `3a2fbeccd8b9fe6d8407d289236dd6b4821b435d` — «Correct manifest.json role in Tanzil attribution docs and tests».
+
+**الملفات المعدلة في commit التصحيح التوثيقي (7 ملفات، مرفوع على نفس الفرع بعد `db2361b`):**
 
 | الملف | سبب التعديل |
 |---|---|
@@ -269,8 +275,26 @@ c6162fa5bf3f6e162c698b2413742fea34e5ba0406c00ff2de360b10d84e2a38  NOTICE
 | `files/DATA_SOURCES.md` | توضيح الربط في §14.2. |
 | `files/TANZIL_ATTRIBUTION_FIX_REPORT.md` | تحديث هذا التقرير بالوصف الصحيح وإضافة هذا القسم. |
 
+**طبيعة التصحيح:** توثيقي واختباري فقط (نصوص توثيق، صياغة سطر في صفحة المصادر، فحص آلي واختبار)؛ لم يتغير منطق التطبيق، ولم تُلمس ملفات القرآن أو `manifest.json` أو الدروس.
+
 **نتائج الاختبارات بعد التصحيح:** `npm run verify:content` PASS (24/24)، `npm test` PASS (15 ملفًا، 129/129)، `npm run build` PASS (139 وحدة، `quran-2-Bmx631G4.js` = 470.03 kB).
 
 **البصمات بعد التصحيح:** دون تغيير — `quran-2.json` (`2675d39a…bcc0`)، `manifest.json` (`9b9291e8…7a6a`)، `lessons-baqarah.json` (`dc4280f9…4d3e`)، وبصمات المصدر/المحتوى/الدروس كما في §7. لم تُلمس ملفات القرآن أو الدروس أو `manifest.json`.
 
-**لم يُدمج PR ولم تبدأ أي مهمة أخرى. بانتظار المراجعة والموافقة.**
+---
+
+## 12. تحديث توثيقي — تصحيح بيانات §9 وتحديث وصف PR (٢٠٢٦-١٢-١٧)
+
+**ما تغيّر:**
+- تصحيح §9 في هذا التقرير: إزالة الإشارة القديمة إلى رأس PR `3078302` و17 ملفًا، وإضافة الـ hash الكامل للـ commit `3a2fbeccd8b9fe6d8407d289236dd6b4821b435d`، وتوضيح أن رأس PR الحالي هو هذا الـ commit وأن الـ PR يعرض 18 ملفًا.
+- تحديث وصف PR #1 على GitHub: استبدال `23/23` بـ`24/24` واستبدال `126/126 (14 ملفًا)` بـ`129/129 (15 ملفًا)`، وإضافة ملخص قصير لتصحيح إسناد Tanzil في commit `3a2fbec`، مع إبقاء بقية الوصف.
+
+**طبيعة هذا التحديث:** توثيقي فقط (هذا التقرير ووصف PR). لم يُعدَّل أي ملف مصدر أو بيانات، ولم يتغير منطق التطبيق.
+
+**الـ commit:** commit توثيقي جديد على الفرع `fix/reproducible-build` بعد `3a2fbec`، يعدّل `files/TANZIL_ATTRIBUTION_FIX_REPORT.md` وحده.
+
+**نتائج الاختبارات:** `npm run verify:content` PASS (24/24)، `npm test` PASS (15 ملفًا، 129/129)، `npm run build` PASS (139 وحدة، `quran-2-Bmx631G4.js` = 470.03 kB).
+
+**البصمات:** دون تغيير — `quran-2.json` (`2675d39aad97c109ba8f43a7c852a594b7401f730589ec7e8e614b544502bcc0`)، `manifest.json` (`9b9291e84c2c4448b97741e9613ce748df34348bc4bbee436830691914c57a6a`)، `lessons-baqarah.json` (`dc4280f9d302f8208dd372d3a3a4adf72c1ef9b6869ccf207fcaccf6c5db4d3e`)، `NOTICE` (`3340f2a6f9a8c3de4ffb05658a9b0e820fac3b05d8329bd73b74ed91285f3756`).
+
+**لم يُدمج PR ولم تبدأ أي مرحلة جديدة.**
